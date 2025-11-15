@@ -1,0 +1,81 @@
+﻿<Window x:Class="IvanDefinitivo.LandingPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IvanDefinitivo"
+        mc:Ignorable="d"
+        Title="TennisFinder - Partidos Cercanos" Height="700" Width="500"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera -->
+        <Border Grid.Row="0" Background="#3498DB" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="¡Encuentra tu partido!" 
+                           Foreground="White" FontSize="18" FontWeight="Bold"/>
+                <Button Grid.Column="1" Content="Cerrar Sesión" 
+                        Background="#E74C3C" Foreground="White"
+                        Click="BtnCerrarSesion_Click" Padding="10,5"/>
+            </Grid>
+        </Border>
+
+        <!-- Lista de partidos -->
+        <ScrollViewer Grid.Row="1" Margin="0,10">
+            <ItemsControl Name="lstPartidos">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" Margin="5,5,5,10" 
+                                CornerRadius="10" Padding="15" BorderThickness="1" BorderBrush="#E0E0E0">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Titulo}" 
+                                           FontSize="16" FontWeight="Bold" Foreground="#2C3E50"/>
+                                <TextBlock Text="{Binding Deporte}" 
+                                           Foreground="#3498DB" Margin="0,5,0,0"/>
+                                <TextBlock Text="{Binding Lugar}" 
+                                           Foreground="#7F8C8D" Margin="0,5,0,0"/>
+                                <TextBlock Text="{Binding FechaHora, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" 
+                                           Foreground="#7F8C8D" Margin="0,5,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="{Binding ParticipantesActuales}" Foreground="#7F8C8D"/>
+                                    <TextBlock Text=" jugadores / " Foreground="#7F8C8D"/>
+                                    <TextBlock Text="{Binding MaxJugadores}" Foreground="#7F8C8D"/>
+                                    <TextBlock Text=" plazas" Foreground="#7F8C8D"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button Content="Unirse" 
+                                            Style="{StaticResource ButtonStyle}"
+                                            Click="BtnUnirse_Click"
+                                            Tag="{Binding Id}"
+                                            Margin="0,0,5,0"/>
+                                    <Button Content="Ver detalles" 
+                                            Background="#95A5A6" Foreground="White"
+                                            Click="BtnVerDetalles_Click"
+                                            Tag="{Binding Id}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Botón flotante para crear partido -->
+        <Button Grid.Row="2" Content="➕ Crear Partido" 
+                Style="{StaticResource ButtonStyle}"
+                Click="BtnCrearPartido_Click"
+                HorizontalAlignment="Center"
+                Margin="0,10,0,20"
+                Width="200"/>
+    </Grid>
+</Window>

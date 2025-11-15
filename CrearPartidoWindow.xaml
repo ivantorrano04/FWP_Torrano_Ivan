@@ -1,0 +1,61 @@
+﻿<Window x:Class="IvanDefinitivo.CrearPartidoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IvanDefinitivo"
+        mc:Ignorable="d"
+        Title="Crear Partido" Height="500" Width="400"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Crear un nuevo partido" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <TextBlock Grid.Row="1" Text="Título del partido:"/>
+        <TextBox Grid.Row="2" Name="txtTitulo" Style="{StaticResource TextBoxStyle}" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="3" Text="Deporte:"/>
+        <ComboBox Grid.Row="4" Name="cbDeporte" Margin="0,0,0,10">
+            <ComboBoxItem Content="Tenis"/>
+            <ComboBoxItem Content="Pádel"/>
+            <ComboBoxItem Content="Fútbol"/>
+            <ComboBoxItem Content="Baloncesto"/>
+        </ComboBox>
+
+        <TextBlock Grid.Row="5" Text="Fecha:"/>
+        <DatePicker Grid.Row="6" Name="dpFecha" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="7" Text="Hora (HH:MM):"/>
+        <Grid Grid.Row="8" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBox Grid.Column="0" Name="txtHora" Style="{StaticResource TextBoxStyle}" Text="18" MaxLength="2" HorizontalAlignment="Stretch"/>
+            <TextBlock Grid.Column="1" Text=":" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5,0"/>
+            <TextBox Grid.Column="2" Name="txtMinutos" Style="{StaticResource TextBoxStyle}" Text="00" MaxLength="2" HorizontalAlignment="Stretch"/>
+        </Grid>
+
+        <TextBlock Grid.Row="9" Text="Lugar:"/>
+        <TextBox Grid.Row="10" Name="txtLugar" Style="{StaticResource TextBoxStyle}" Margin="0,0,0,10"/>
+
+        <Button Grid.Row="10" Content="Crear Partido" 
+                Style="{StaticResource ButtonStyle}"
+                Click="BtnCrear_Click" Margin="0,105,0,0"/>
+    </Grid>
+</Window>
